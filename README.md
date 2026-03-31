@@ -1,4 +1,6 @@
-# ResNet-152 + Cleanlab 100-Class Image Classification
+# NYCU Computer Vision 2026 HW1
+- Student ID: 314540079
+- Name: Yeftha Joshua Ezekiel
 
 ## Introduction
 
