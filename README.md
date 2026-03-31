@@ -1,17 +1,17 @@
-# ResNet-152 + Cleanlab — 100-Class Image Classification
+# ResNet-152 + Cleanlab 100-Class Image Classification
 
 ## Introduction
 
 This project implements a 100-class image classification pipeline for a
 noisy-label competition dataset. The core idea is a two-stage approach:
 
-1. **Baseline training** — train ResNet-152 with Squeeze-and-Excitation (SE)
+1. **Baseline training** train ResNet-152 with Squeeze-and-Excitation (SE)
    attention blocks for 10 epochs to generate reliable predicted probabilities
    over the full training set.
-2. **Cleanlab label cleaning** — use those probabilities to automatically
+2. **Cleanlab label cleaning** use those probabilities to automatically
    identify and remove mislabeled samples via Confident Learning
    (`find_label_issues`).
-3. **Final training** — retrain on the cleaned, oversampled dataset for up to
+3. **Final training** retrain on the cleaned, oversampled dataset for up to
    120 epochs using a two-phase LR schedule, Mixup/CutMix augmentation, and
    early stopping.
 
@@ -35,8 +35,8 @@ Key design choices:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yefthajoshua/cv-hw1-resnet-cleanlab.git
-cd cv-hw1-resnet-cleanlab
+git clone https://github.com/ArkZ10/Selected-Topics-in-Visual-Recognition-using-Deep-Learning.git
+cd Selected-Topics-in-Visual-Recognition-using-Deep-Learning
 
 # Install dependencies
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
@@ -46,7 +46,7 @@ pip install cleanlab scikit-learn opencv-python tqdm matplotlib
 **Configure paths** — edit `src/config.py` and set:
 
 ```python
-DATA_ROOT = pathlib.Path("/path/to/your/data")   # must contain train/, val/, test/
+DATA_ROOT = pathlib.Path("/path/to/data")
 CHECKPOINT_PATH = pathlib.Path("checkpoints/best_cleanlab.pt")
 ```
 
@@ -118,6 +118,10 @@ for most of the 100 classes, confirming strong discriminative representations.
 
 ![t-SNE](tsne_cloud.png)
 
+## Leaderboard Screenshot
+
+![leaderboard](leaderboard.png)
+
 ---
 
 ## Project Structure
@@ -136,13 +140,3 @@ for most of the 100 classes, confirming strong discriminative representations.
 ├── explore_data.py      # Dataset EDA script
 └── README.md
 ```
-
-## References
-
-1. He et al., "Deep Residual Learning for Image Recognition", CVPR 2016.
-   https://arxiv.org/abs/1512.03385
-2. Hu et al., "Squeeze-and-Excitation Networks", CVPR 2018.
-   https://arxiv.org/abs/1709.01507
-3. Northcutt et al., "Confident Learning: Estimating Uncertainty in Dataset
-   Labels", JAIR 2021. https://arxiv.org/abs/1911.00068
-4. Cleanlab GitHub. https://github.com/cleanlab/cleanlab
