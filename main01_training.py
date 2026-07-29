@@ -38,14 +38,12 @@ from torchvision import datasets
 from src.config import (
     BASELINE_CKPT,
     BASELINE_EPOCHS,
-    BATCH_SIZE,
     BLUR_THRESHOLD,
     CHECKPOINT_PATH,
     EARLY_STOP_PATIENCE,
     EPOCHS,
     FREEZE_EPOCHS,
     NUM_CLASSES,
-    NUM_WORKERS,
     RESUME,
     RESUME_CKPT_PATH,
     RESUME_IDX_PATH,
@@ -128,8 +126,8 @@ def run_baseline(device, train_ds_train, train_ds_for_pred, val_loader):
     n_est = num_label_issues(
         labels=train_labels, pred_probs=pred_probs_arr
     )
-    print(f"Workflow 7.2 flagged {len(issues_idx)} label issues")
-    print(f"Workflow 7.3 estimates {n_est} label issues")
+    print(f"find_label_issues flagged {len(issues_idx)} label issues")
+    print(f"num_label_issues estimates {n_est} label issues")
 
     cj = compute_confident_joint(
         labels=train_labels, pred_probs=pred_probs_arr

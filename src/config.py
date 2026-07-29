@@ -15,7 +15,7 @@ import torch
 # Paths
 # ---------------------------------------------------------------------------
 DATA_ROOT = pathlib.Path(
-    "/kaggle/input/datasets/yefthajoshua/dataset-hw1/data"
+    "/kaggle/input/datasets/yefthajoshua/dataset/data"
 )
 TRAIN_DIR = DATA_ROOT / "train"
 VAL_DIR = DATA_ROOT / "val"

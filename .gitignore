@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Training artifacts
+checkpoints/
+*.pt
+keep_indices.npy
+tsne_embeddings.npy
+tsne_labels.npy
+tsne_coords.npy
+
+# Inference / EDA outputs
+test_predictions.csv
+class_distribution.png
+resolution_distribution.png
+blur_distribution.png

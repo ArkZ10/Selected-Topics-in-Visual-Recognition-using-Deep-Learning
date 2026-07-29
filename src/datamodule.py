@@ -22,7 +22,6 @@ import numpy as np
 import torch
 from PIL import Image
 from torch.utils.data import DataLoader
-from torchvision import datasets
 
 from src.config import BATCH_SIZE, NUM_CLASSES, NUM_WORKERS
 
